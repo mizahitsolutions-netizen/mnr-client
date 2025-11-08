@@ -1,0 +1,89 @@
+{
+  "name": "scrubber",
+  "version": "1.0.0",
+  "author": "Jailani Ashan Alfayaz <you@example.com>",
+  "description": "Scrubber Monitoring App",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "electron": "electron .",
+    "py:build": "cd electron/backend && venv/bin/pyinstaller --onefile --hidden-import=engineio.async_drivers.threading --hidden-import=socketio.async_drivers.threading scrubber.py --distpath ./dist",
+    "dist": "vite build && npm run py:build && electron-builder"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@headlessui/react": "^2.2.7",
+    "@mui/material": "^7.3.5",
+    "axios": "^1.10.0",
+    "chart.js": "^4.5.0",
+    "chartjs-plugin-datalabels": "^2.2.0",
+    "chartjs-plugin-zoom": "^2.2.0",
+    "file-saver": "^2.0.5",
+    "firebase": "^12.5.0",
+    "framer-motion": "^12.23.12",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.542.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-date-range": "^2.0.1",
+    "react-dom": "^18.2.0",
+    "react-gauge-chart": "^0.5.1",
+    "react-icons": "^5.5.0",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^7.9.5",
+    "react-toastify": "^11.0.5",
+    "socket.io-client": "^4.8.1",
+    "swiper": "^12.0.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@vitejs/plugin-react": "^4.5.2",
+    "autoprefixer": "^10.4.21",
+    "electron": "^28.3.0",
+    "electron-builder": "^24.13.0",
+    "postcss": "^8.5.5",
+    "tailwindcss": "^4.1.10",
+    "vite": "^5.4.19"
+  },
+  "build": {
+    "appId": "com.scrubber.dashboard",
+    "productName": "Scrubber",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/assets/header.png",
+      "!electron/backend/venv",
+      "!**/*.map",
+      "!**/__pycache__/**",
+      "!**/__tests__/**",
+      "!*.sh",
+      "!*.md",
+      "!**/*.spec.*",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/backend/dist/scrubber",
+        "to": "backend/scrubber"
+      }
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage"
+        }
+      ],
+      "category": "Utility",
+      "maintainer": "Your Name <you@example.com>",
+      "synopsis": "Scrubber Monitoring App",
+      "description": "Electron + React + Socket app for Scrubber backend control"
+    }
+  }
+}
