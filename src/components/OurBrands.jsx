@@ -8,7 +8,7 @@ export default function OurBrandsCarousel() {
     { name: "Amman Steel", logo: "/src/assets/Brands/amman.png" },
     { name: "Kaveri Steel", logo: "/src/assets/Brands/kaveri.png" },
     { name: "UltraTech Cement", logo: "/src/assets/Brands/ultratech.png" },
-    { name: "Ramco Cement", logo: "/src/assets/Brands/ramco.webp" },
+    { name: "Ramco", logo: "/src/assets/Brands/ramco.webp" },
     { name: "Valimai Cement", logo: "/src/assets/Brands/valimai.png" },
     { name: "Asian Paints", logo: "/src/assets/Brands/Asian.png" },
     { name: "Birla Opus", logo: "/src/assets/Brands/birla-opus.png" },
