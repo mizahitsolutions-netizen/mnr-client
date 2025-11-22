@@ -3,10 +3,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { db } from "../firebase"; // adjust path if needed
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function Projects() {
   const [projects, setProjects] = useState([]);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
   // ✅ Fetch Ongoing Projects in Real Time
   useEffect(() => {
@@ -56,13 +59,11 @@ export default function Projects() {
     return slides;
   };
 
-  const navigate = useNavigate();
-
   if (projects.length === 0) {
     return (
       <section className="py-16 text-center">
         <h2 className="text-2xl font-bold text-gray-600">
-          No ongoing projects found
+          {t("projectsSection.noOngoing")}
         </h2>
       </section>
     );
@@ -71,12 +72,13 @@ export default function Projects() {
   return (
     <section id="projects" className="py-16 md:py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Ongoing Projects
+            {t("projectsSection.heading")}
           </h2>
           <p className="text-lg md:text-xl text-gray-600">
-            Track our current construction projects in progress
+            {t("projectsSection.subheading")}
           </p>
         </div>
 
@@ -105,12 +107,14 @@ export default function Projects() {
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                   <div className="flex items-center justify-between mb-2">
                     <span className="inline-block px-3 py-1 bg-orange-600 rounded-full text-sm font-semibold">
-                      {project.category || "General"}
+                      {project.category || t("projectsSection.defaultCategory")}
                     </span>
                     <span className="inline-block px-3 py-1 bg-green-500 rounded-full text-sm font-semibold">
                       {project.status
-                        ? `${project.status} % Completed`
-                        : "In Progress"}
+                        ? t("projectsSection.statusCompleted", {
+                            status: project.status,
+                          })
+                        : t("projectsSection.statusInProgress")}
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold">{project.title}</h3>
@@ -134,12 +138,15 @@ export default function Projects() {
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                 <div className="flex items-center justify-between mb-2">
                   <span className="inline-block px-3 py-1 bg-orange-600 rounded-full text-sm font-semibold">
-                    {projects[currentSlide]?.category || "General"}
+                    {projects[currentSlide]?.category ||
+                      t("projectsSection.defaultCategory")}
                   </span>
                   <span className="inline-block px-3 py-1 bg-green-500 rounded-full text-sm font-semibold">
                     {projects[currentSlide]?.status
-                      ? `${projects[currentSlide].status} % Completed`
-                      : "In Progress"}
+                      ? t("projectsSection.statusCompleted", {
+                          status: projects[currentSlide].status,
+                        })
+                      : t("projectsSection.statusInProgress")}
                   </span>
                 </div>
                 <h3 className="text-xl font-bold">
@@ -179,16 +186,19 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* <div className="text-center mt-12">
+        {/* Optional CTA (with translation) */}
+        {/* 
+        <div className="text-center mt-12">
           <button
             onClick={() =>
               navigate("/projects", { state: { type: "Ongoing" } })
             }
             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition inline-flex items-center gap-2"
           >
-            View All Ongoing Projects
+            {t("projectsSection.viewAllOngoing")}
           </button>
-        </div> */}
+        </div>
+        */}
       </div>
     </section>
   );

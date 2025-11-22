@@ -3,10 +3,14 @@ import { ChevronLeft, ChevronRight, CheckCircle } from "lucide-react";
 import { db } from "../firebase";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function CompletedProjects() {
   const [completedProjects, setCompletedProjects] = useState([]);
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
   // ✅ Fetch live data from Firestore
   useEffect(() => {
@@ -58,8 +62,6 @@ export default function CompletedProjects() {
     return slides;
   };
 
-  const navigate = useNavigate();
-
   if (completedProjects.length === 0) {
     return (
       <section
@@ -67,9 +69,11 @@ export default function CompletedProjects() {
         className="py-16 md:py-20 bg-white text-center"
       >
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-          Completed Projects
+          {t("completedProjectsSection.heading")}
         </h2>
-        <p className="text-gray-500">No completed projects available yet.</p>
+        <p className="text-gray-500">
+          {t("completedProjectsSection.noCompletedText")}
+        </p>
       </section>
     );
   }
@@ -79,10 +83,10 @@ export default function CompletedProjects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Completed Projects
+            {t("completedProjectsSection.heading")}
           </h2>
           <p className="text-lg md:text-xl text-gray-600">
-            Successfully delivered projects showcasing our excellence
+            {t("completedProjectsSection.subheading")}
           </p>
         </div>
 
@@ -114,16 +118,18 @@ export default function CompletedProjects() {
 
                   <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full flex items-center gap-2 text-sm font-semibold shadow-lg">
                     <CheckCircle className="w-4 h-4" />
-                    Completed
+                    {t("completedProjectsSection.badgeCompleted")}
                   </div>
 
                   <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                     <div className="flex items-center justify-between mb-2">
                       <span className="inline-block px-3 py-1 bg-orange-600 rounded-full text-sm font-semibold">
-                        {project.category || "Unknown"}
+                        {project.category ||
+                          t("completedProjectsSection.defaultCategory")}
                       </span>
                       <span className="text-sm text-gray-200 font-medium">
-                        {project.completionDate || "N/A"}
+                        {project.completionDate ||
+                          t("completedProjectsSection.noDate")}
                       </span>
                     </div>
                     <h3 className="text-2xl font-bold">{project.name}</h3>
@@ -148,16 +154,18 @@ export default function CompletedProjects() {
 
               <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full flex items-center gap-2 text-sm font-semibold shadow-lg">
                 <CheckCircle className="w-4 h-4" />
-                Completed
+                {t("completedProjectsSection.badgeCompleted")}
               </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                 <div className="flex items-center justify-between mb-2">
                   <span className="inline-block px-3 py-1 bg-orange-600 rounded-full text-sm font-semibold">
-                    {completedProjects[currentSlide].category || "Unknown"}
+                    {completedProjects[currentSlide].category ||
+                      t("completedProjectsSection.defaultCategory")}
                   </span>
                   <span className="text-sm text-gray-200 font-medium">
-                    {completedProjects[currentSlide].completionDate || "N/A"}
+                    {completedProjects[currentSlide].completionDate ||
+                      t("completedProjectsSection.noDate")}
                   </span>
                 </div>
                 <h3 className="text-xl font-bold">
@@ -197,17 +205,19 @@ export default function CompletedProjects() {
           ))}
         </div>
 
-        {/* View More Button */}
-        {/* <div className="text-center mt-12">
+        {/* View More Button (translated, still optional) */}
+        {/* 
+        <div className="text-center mt-12">
           <button
             onClick={() =>
               navigate("/projects", { state: { type: "Completed" } })
             }
             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-lg font-semibold transition inline-flex items-center gap-2"
           >
-            View All Completed Projects
+            {t("completedProjectsSection.viewAll")}
           </button>
-        </div> */}
+        </div>
+        */}
       </div>
     </section>
   );

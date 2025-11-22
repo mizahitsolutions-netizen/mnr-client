@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Handshake, ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function OurBrandsCarousel() {
+  const { t } = useTranslation();
+
   const brands = [
-    { name: "Anuj Tiles", logo: "/src/assets/Brands/anuj.png" },
-    { name: "JSW Steel", logo: "/src/assets/Brands/jsw.png" },
-    { name: "Amman Steel", logo: "/src/assets/Brands/amman.png" },
-    { name: "Kaveri Steel", logo: "/src/assets/Brands/kaveri.png" },
-    { name: "UltraTech Cement", logo: "/src/assets/Brands/ultratech.png" },
-    { name: "Ramco", logo: "/src/assets/Brands/ramco.webp" },
-    { name: "Valimai Cement", logo: "/src/assets/Brands/valimai.png" },
-    { name: "Asian Paints", logo: "/src/assets/Brands/Asian.png" },
-    { name: "Birla Opus", logo: "/src/assets/Brands/birla-opus.png" },
+    { name: "Anuj Tiles", logo: "/images/anuj.png" },
+    { name: "JSW Steel", logo: "/images/jsw.png" },
+    { name: "Amman Steel", logo: "/images/amman.png" },
+    { name: "Kaveri Steel", logo: "/images/kaveri.png" },
+    { name: "UltraTech Cement", logo: "/images/ultratech.png" },
+    { name: "Ramco", logo: "/images/ramco.webp" },
+    { name: "Valimai Cement", logo: "/images/valimai.png" },
+    { name: "Asian Paints", logo: "/images/Asian.png" },
+    { name: "Birla Opus", logo: "/images/birla-opus.png" },
   ];
 
   const total = brands.length;
@@ -20,8 +23,8 @@ export default function OurBrandsCarousel() {
   // autoplay
   useEffect(() => {
     if (total === 0) return;
-    const t = setInterval(() => setCurrent((s) => (s + 1) % total), 3000);
-    return () => clearInterval(t);
+    const tmr = setInterval(() => setCurrent((s) => (s + 1) % total), 3000);
+    return () => clearInterval(tmr);
   }, [total]);
 
   const prev = () => setCurrent((s) => (s - 1 + total) % total);
@@ -46,17 +49,15 @@ export default function OurBrandsCarousel() {
           <div className="flex justify-center items-center gap-3 mb-3">
             <Handshake className="text-orange-600 w-8 h-8" />
             <h3 className="text-2xl font-semibold text-orange-600">
-              Our Brands
+              {t("brandsSection.badgeTitle")}
             </h3>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-            Trusted & Loyal Partners
+            {t("brandsSection.heading")}
           </h2>
-          <div className="w-24 h-1 bg-orange-600 mx-auto mt-3 rounded"></div>
+          <div className="w-24 h-1 bg-orange-600 mx-auto mt-3 rounded" />
           <p className="text-gray-600 mt-4 text-lg max-w-2xl mx-auto">
-            We proudly collaborate with industry-leading brands that uphold
-            quality, trust, and innovation—helping us deliver excellence in
-            every project.
+            {t("brandsSection.description")}
           </p>
         </div>
 
@@ -73,9 +74,7 @@ export default function OurBrandsCarousel() {
                     : "w-[360px] h-[140px] z-10 opacity-70 scale-95"
                 }`}
               >
-                <div
-                  className={`group w-full h-full flex items-center justify-center rounded-xl p-6 transition-colors duration-300 bg-white`}
-                >
+                <div className="group w-full h-full flex items-center justify-center rounded-xl p-6 transition-colors duration-300 bg-white">
                   <img
                     src={brand.logo}
                     alt={brand.name}
@@ -102,14 +101,14 @@ export default function OurBrandsCarousel() {
           {/* Arrows */}
           <button
             onClick={prev}
-            aria-label="Previous brand"
+            aria-label={t("brandsSection.prevAria")}
             className="absolute left-0 md:left-4 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-100 text-gray-900 p-3 rounded-full shadow-lg transition z-30"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <button
             onClick={next}
-            aria-label="Next brand"
+            aria-label={t("brandsSection.nextAria")}
             className="absolute right-0 md:right-4 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-100 text-gray-900 p-3 rounded-full shadow-lg transition z-30"
           >
             <ChevronRight className="w-6 h-6" />
@@ -127,7 +126,7 @@ export default function OurBrandsCarousel() {
                   ? "bg-orange-600 w-8 h-3"
                   : "bg-gray-300 w-3 h-3 hover:bg-gray-400"
               }`}
-              aria-label={`Go to brand ${idx + 1}`}
+              aria-label={t("brandsSection.dotAria", { index: idx + 1 })}
             />
           ))}
         </div>

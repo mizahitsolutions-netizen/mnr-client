@@ -11,66 +11,54 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function ServicesCarousel() {
-  const services = [
+  const { t } = useTranslation();
+
+  // get translated services from: servicesSection.items[]
+  const translatedServices = t("servicesSection.items", {
+    returnObjects: true,
+  });
+
+  // icons in the same order as your JSON items
+  const baseServices = [
     {
       icon: <Building2 className="w-12 h-12" />,
-      title: "Commercial Construction",
-      description:
-        "We specialize in large-scale commercial projects including offices, retail spaces, and industrial facilities.",
-      category: "Construction",
     },
     {
       icon: <Hammer className="w-12 h-12" />,
-      title: "Residential Building",
-      description:
-        "From custom homes to multi-family developments, we bring your residential vision to life.",
-      category: "Residential",
     },
     {
       icon: <Wrench className="w-12 h-12" />,
-      title: "Renovation & Remodeling",
-      description:
-        "Transform existing spaces with our expert renovation and remodeling services.",
-      category: "Renovation",
     },
     {
       icon: <HardHat className="w-12 h-12" />,
-      title: "Project Management",
-      description:
-        "End-to-end project management ensuring timely delivery and quality workmanship.",
-      category: "Management",
     },
     {
       icon: <LandPlot className="w-12 h-12" />,
-      title: "Land & Real Estate",
-      description:
-        "We assist in identifying, acquiring, and developing premium land and real estate properties.",
-      category: "Real Estate",
     },
     {
       icon: <Home className="w-12 h-12" />,
-      title: "Property Consultation",
-      description:
-        "Get expert advice for property investments, valuations, and development potential.",
-      category: "Consulting",
     },
     {
       icon: <Banknote className="w-12 h-12" />,
-      title: "Loan Assistance & Approvals",
-      description:
-        "We guide clients through home and construction loan processes, ensuring smooth approvals from trusted financial institutions.",
-      category: "Finance",
     },
     {
       icon: <FileCheck className="w-12 h-12" />,
-      title: "Legal & Documentation Support",
-      description:
-        "Our team helps you handle all legal paperwork, approvals, and compliance for your property and construction needs.",
-      category: "Legal",
     },
   ];
+
+  const services = baseServices.map((base, idx) => ({
+    ...base,
+    ...(Array.isArray(translatedServices) && translatedServices[idx]
+      ? translatedServices[idx]
+      : {
+          title: "",
+          description: "",
+          category: "",
+        }),
+  }));
 
   const total = services.length;
   const [current, setCurrent] = useState(0);
@@ -78,10 +66,10 @@ export default function ServicesCarousel() {
   // autoplay
   useEffect(() => {
     if (total === 0) return;
-    const t = setInterval(() => {
+    const tmr = setInterval(() => {
       setCurrent((s) => (s + 1) % total);
     }, 4500);
-    return () => clearInterval(t);
+    return () => clearInterval(tmr);
   }, [total]);
 
   const prev = () => setCurrent((s) => (s - 1 + total) % total);
@@ -105,10 +93,10 @@ export default function ServicesCarousel() {
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Our Services
+            {t("servicesSection.heading")}
           </h2>
           <p className="text-lg md:text-xl text-gray-600">
-            Comprehensive construction and real estate solutions for every need
+            {t("servicesSection.subheading")}
           </p>
         </div>
 
@@ -134,7 +122,6 @@ export default function ServicesCarousel() {
                 >
                   <div>
                     <div className="mb-4 transition-colors duration-300 group-hover:text-white text-orange-600">
-                      {/* icon — inheriting group-hover color */}
                       {service.icon}
                     </div>
                     <h3 className="text-lg md:text-xl font-bold mb-2">
@@ -154,7 +141,7 @@ export default function ServicesCarousel() {
                   <div className="flex items-center justify-between mt-4">
                     <button
                       onClick={() => {
-                        /* optional CTA — hook up navigation or modal */
+                        /* optional CTA */
                       }}
                       className="inline-flex items-center gap-2 bg-orange-600 hover:bg-white hover:text-orange-700 text-white px-3 py-1 rounded"
                     >
@@ -191,8 +178,9 @@ export default function ServicesCarousel() {
             </div>
           </div>
 
-          {/* Arrows */}
-          {/* <button
+          {/* Arrows (still commented as in your code) */}
+          {/* 
+          <button
             onClick={prev}
             aria-label="Previous service"
             className="absolute left-0 md:left-4 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-100 text-gray-900 p-3 rounded-full shadow-lg transition z-30"
@@ -205,7 +193,8 @@ export default function ServicesCarousel() {
             className="absolute right-0 md:right-4 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-100 text-gray-900 p-3 rounded-full shadow-lg transition z-30"
           >
             <ChevronRight className="w-6 h-6" />
-          </button> */}
+          </button> 
+          */}
         </div>
 
         {/* Dots */}

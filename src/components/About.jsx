@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { doc, onSnapshot } from "firebase/firestore";
-import { db } from "../firebase"; // adjust import path
+import { db } from "../firebase";
+import { useTranslation } from "react-i18next";
 
 export default function About() {
   const [stats, setStats] = useState({
@@ -8,6 +9,8 @@ export default function About() {
     years_experience: 0,
     total_clients: 0,
   });
+
+  const { t } = useTranslation();
 
   // Fetch live updates from Firebase
   useEffect(() => {
@@ -17,6 +20,7 @@ export default function About() {
         setStats(snapshot.data());
       }
     });
+
     return () => unsubscribe();
   }, []);
 
@@ -25,29 +29,31 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
+            {/* Title */}
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6">
-              About MNR
+              {t("aboutSection.heading")}
             </h2>
+
+            {/* Description 1 */}
             <p className="text-base md:text-lg text-gray-600 mb-4">
-              With over {stats.years_experience}+ years of experience in the
-              construction industry, MNR has established itself as a leader
-              in delivering high-quality construction projects on time and
-              within budget.
-            </p>
-            <p className="text-base md:text-lg text-gray-600 mb-6">
-              Our team of skilled professionals is dedicated to excellence in
-              every project we undertake, from initial planning to final
-              delivery. We pride ourselves on our attention to detail,
-              commitment to safety, and customer satisfaction.
+              {t("aboutSection.paragraph1", {
+                years: stats.years_experience,
+              })}
             </p>
 
+            {/* Description 2 */}
+            <p className="text-base md:text-lg text-gray-600 mb-6">
+              {t("aboutSection.paragraph2")}
+            </p>
+
+            {/* Stats */}
             <div className="grid grid-cols-3 gap-4 md:gap-6 mt-6 md:mt-8">
               <div className="text-center">
                 <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-600 mb-1 md:mb-2">
                   {stats.total_projects}+
                 </div>
                 <div className="text-xs sm:text-sm md:text-base text-gray-600">
-                  Projects Completed
+                  {t("aboutSection.stats.projects")}
                 </div>
               </div>
 
@@ -56,7 +62,7 @@ export default function About() {
                   {stats.years_experience}+
                 </div>
                 <div className="text-xs sm:text-sm md:text-base text-gray-600">
-                  Years Experience
+                  {t("aboutSection.stats.experience")}
                 </div>
               </div>
 
@@ -65,16 +71,17 @@ export default function About() {
                   {stats.total_clients}+
                 </div>
                 <div className="text-xs sm:text-sm md:text-base text-gray-600">
-                  Clients
+                  {t("aboutSection.stats.clients")}
                 </div>
               </div>
             </div>
           </div>
 
+          {/* Image */}
           <div className="relative mt-8 md:mt-0">
             <img
               src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80"
-              alt="Construction team"
+              alt={t("aboutSection.imageAlt")}
               className="rounded-xl shadow-2xl w-full"
             />
           </div>

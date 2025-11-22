@@ -1,12 +1,16 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Footer() {
+  const { t } = useTranslation();
   const fadeInUp = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
   };
+
+  const year = new Date().getFullYear();
 
   return (
     <footer className="bg-gray-950 text-gray-300 pt-10 md:pt-14">
@@ -25,12 +29,21 @@ export default function Footer() {
         >
           {/* Founder / Chairman */}
           <motion.div variants={fadeInUp}>
-            <h3 className="text-white text-2xl font-semibold mb-1">
-              MNR Builders
-            </h3>
-            <p className="text-orange-400 text-sm font-medium mb-4">
-              M. SAKTHI VEL — Chairman
-            </p>
+            <div className="flex items-center gap-4 mb-4">
+              <img
+                src="/images/dad.png"
+                alt={t("footerSection.chairmanLine")}
+                className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-2 border-orange-600 shadow-lg"
+              />
+              <div>
+                <h3 className="text-white text-xl md:text-2xl font-semibold">
+                  {t("companyName")}
+                </h3>
+                <p className="text-orange-400 text-xs md:text-sm font-medium mt-1">
+                  {t("footerSection.chairmanLine")}
+                </p>
+              </div>
+            </div>
 
             <div className="flex items-start gap-3">
               <Phone className="w-5 h-5 text-orange-600 mt-1 flex-shrink-0" />
@@ -47,12 +60,21 @@ export default function Footer() {
 
           {/* Site Engineer 1 */}
           <motion.div variants={fadeInUp}>
-            <p className="text-orange-400 text-sm font-medium mb-1">
-              Site Engineer
-            </p>
-            <h4 className="text-white text-lg font-medium mb-3">
-              S. NANTHA KUMAR
-            </h4>
+            <div className="flex items-center gap-4 mb-3">
+              <img
+                src="/images/first.png"
+                alt={t("footerSection.engineer1Name")}
+                className="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover border-2 border-orange-600 shadow-lg"
+              />
+              <div>
+                <p className="text-orange-400 text-xs md:text-sm font-medium mb-1">
+                  {t("footerSection.siteEngineerLabel")}
+                </p>
+                <h4 className="text-white text-base md:text-lg font-medium">
+                  {t("footerSection.engineer1Name")}
+                </h4>
+              </div>
+            </div>
 
             <div className="flex items-start gap-3">
               <Phone className="w-5 h-5 text-orange-600 mt-1 flex-shrink-0" />
@@ -64,12 +86,21 @@ export default function Footer() {
 
           {/* Site Engineer 2 */}
           <motion.div variants={fadeInUp}>
-            <p className="text-orange-400 text-sm font-medium mb-1">
-              Site Engineer
-            </p>
-            <h4 className="text-white text-lg font-medium mb-3">
-              S. MUTHU MANGALESHWARAN
-            </h4>
+            <div className="flex items-center gap-4 mb-3">
+              <img
+                src="/images/second.png"
+                alt={t("footerSection.engineer2Name")}
+                className="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover border-2 border-orange-600 shadow-lg"
+              />
+              <div>
+                <p className="text-orange-400 text-xs md:text-sm font-medium mb-1">
+                  {t("footerSection.siteEngineerLabel")}
+                </p>
+                <h4 className="text-white text-base md:text-lg font-medium">
+                  {t("footerSection.engineer2Name")}
+                </h4>
+              </div>
+            </div>
 
             <div className="flex items-start gap-3">
               <Phone className="w-5 h-5 text-orange-600 mt-1 flex-shrink-0" />
@@ -88,9 +119,9 @@ export default function Footer() {
       <div className="py-6 md:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-sm">
         {/* Left - Copyright */}
         <p className="mb-3 md:mb-0 text-center md:text-left">
-          © {new Date().getFullYear()} All Rights Reserved,{" "}
+          {t("footerSection.copyright", { year })}{" "}
           <span className="font-semibold text-white">
-            MNR Builders Pvt. Ltd.
+            {t("footerSection.companyLegal")}
           </span>
         </p>
 
@@ -100,22 +131,22 @@ export default function Footer() {
             href="/privacy-policy"
             className="hover:text-orange-500 transition-colors"
           >
-            Privacy Policy
+            {t("footerSection.privacy")}
           </a>
           <span className="text-gray-600">|</span>
           <a
             href="/terms-and-conditions"
             className="hover:text-orange-500 transition-colors"
           >
-            Website Terms & Conditions
+            {t("footerSection.terms")}
           </a>
         </div>
 
         {/* Right - Credits */}
         <p className="mt-3 md:mt-0 text-center md:text-right text-gray-400">
-          Website Designed & Developed by{" "}
+          {t("footerSection.designedBy")}{" "}
           <a className="text-orange-500 hover:underline font-medium cursor-pointer">
-            Mizah
+            {t("footerSection.designerName")}
           </a>
         </p>
       </div>
